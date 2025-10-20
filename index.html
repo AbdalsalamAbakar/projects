@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation - Making a Difference Together</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .progress-bar {
+            transition: width 0.8s ease-in-out;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .nav-link.active {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <header class="gradient-bg text-white sticky top-0 z-40">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="text-2xl"></div>
+                    <h1 class="text-2xl font-bold">Donation</h1>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#" onclick="showPage('home')" class="nav-link hover:text-yellow-300 transition-colors">Home</a>
+                    <a href="#" onclick="showPage('about')" class="nav-link hover:text-yellow-300 transition-colors">About Us</a>
+                    <a href="#" onclick="showPage('help')" class="nav-link hover:text-yellow-300 transition-colors">How We Help</a>
+                    <a href="#" onclick="showPage('ngo')" class="nav-link hover:text-yellow-300 transition-colors">NGO</a>
+                    <a href="#" onclick="showPage('donate')" class="nav-link hover:text-yellow-300 transition-colors">Donate</a>
+                    <a href="#" onclick="showPage('news')" class="nav-link hover:text-yellow-300 transition-colors">News & Stories</a>
+                    <a href="#" onclick="showPage('contact')" class="nav-link hover:text-yellow-300 transition-colors">Contact</a>
+                    <a href="#" onclick="showPage('login')" class="nav-link hover:text-yellow-300 transition-colors">Login</a>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="mobileMenu" class="hidden md:hidden mt-4 space-y-2">
+                <a href="#" onclick="showPage('home')" class="block nav-link hover:text-yellow-300 transition-colors">Home</a>
+                <a href="#" onclick="showPage('about')" class="block nav-link hover:text-yellow-300 transition-colors">About Us</a>
+                <a href="#" onclick="showPage('help')" class="block nav-link hover:text-yellow-300 transition-colors">How We Help</a>
+                <a href="#" onclick="showPage('ngo')" class="block nav-link hover:text-yellow-300 transition-colors">NGO</a>
+                <a href="#" onclick="showPage('donate')" class="block nav-link hover:text-yellow-300 transition-colors">Donate</a>
+                <a href="#" onclick="showPage('news')" class="block nav-link hover:text-yellow-300 transition-colors">News & Stories</a>
+                <a href="#" onclick="showPage('contact')" class="block nav-link hover:text-yellow-300 transition-colors">Contact</a>
+                <a href="#" onclick="showPage('login')" class="block nav-link hover:text-yellow-300 transition-colors">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <!-- Hero Section -->
+            <section class="gradient-bg text-white py-20">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="text-5xl font-bold mb-6">Making a Difference Together</h2>
+                    <p class="text-xl mb-8 max-w-2xl mx-auto">Your generosity can change lives. Join us in creating positive impact in communities around the world.</p>
+                    <button onclick="showPage('donate')" class="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors shadow-lg">
+                        Donate Now
+                    </button>
+                </div>
+            </section>
+
+            <!-- Impact Stats -->
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="grid md:grid-cols-3 gap-8 text-center">
+                        <div class="p-6">
+                            <div class="text-4xl font-bold text-purple-600 mb-2">$2.5M+</div>
+                            <p class="text-gray-600">Total Donations Raised</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-4xl font-bold text-purple-600 mb-2">15,000+</div>
+                            <p class="text-gray-600">Lives Impacted</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-4xl font-bold text-purple-600 mb-2">50+</div>
+                            <p class="text-gray-600">Active Projects</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Causes -->
+            <section class="py-16 bg-gray-50">
+                <div class="container mx-auto px-6">
+                    <h3 class="text-4xl font-bold text-center mb-12 text-gray-800">Featured Causes</h3>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                            <div class="h-48 bg-gradient-to-r from-green-400 to-blue-500 flex items-center justify-center">
+                                <div class="text-6xl">🌱</div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-xl font-bold mb-3">Clean Water Initiative</h4>
+                                <p class="text-gray-600 mb-4">Providing clean, safe drinking water to communities in need.</p>
+                                <button onclick="showPage('donate')" class="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition-colors font-semibold">
+                                    Learn More
+                                </button>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                            <div class="h-48 bg-gradient-to-r from-yellow-400 to-orange-500 flex items-center justify-center">
+                                <div class="text-6xl">📚</div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-xl font-bold mb-3">Education for All</h4>
+                                <p class="text-gray-600 mb-4">Supporting quality education for underprivileged children.</p>
+                                <button onclick="showPage('donate')" class="w-full bg-yellow-500 text-white py-3 rounded-lg hover:bg-yellow-600 transition-colors font-semibold">
+                                    Learn More
+                                </button>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                            <div class="h-48 bg-gradient-to-r from-pink-400 to-red-500 flex items-center justify-center">
+                                <div class="text-6xl">🏥</div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-xl font-bold mb-3">Healthcare Access</h4>
+                                <p class="text-gray-600 mb-4">Bringing essential medical care to underserved communities.</p>
+                                <button onclick="showPage('donate')" class="w-full bg-red-500 text-white py-3 rounded-lg hover:bg-red-600 transition-colors font-semibold">
+                                    Learn More
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ABOUT US PAGE -->
+        <div id="about" class="page">
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="max-w-4xl mx-auto">
+                        <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">About Our Mission</h2>
+                        
+                        <div class="text-center mb-16">
+                            <div class="text-6xl mb-6">🌍</div>
+                            <p class="text-xl text-gray-600 leading-relaxed">
+                                Founded in 2015, Donation has been at the forefront of humanitarian efforts worldwide. 
+                                We believe that everyone deserves access to basic necessities like clean water, education, and healthcare.
+                            </p>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-12 mb-16">
+                            <div>
+                                <h3 class="text-2xl font-bold mb-4 text-purple-600">Our Vision</h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    A world where every person has access to the fundamental resources needed to live with dignity and hope. 
+                                    We envision communities that are self-sufficient, educated, and healthy.
+                                </p>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-4 text-purple-600">Our Values</h3>
+                                <ul class="text-gray-600 space-y-2">
+                                    <li>✓ Transparency in all our operations</li>
+                                    <li>✓ Respect for local communities</li>
+                                    <li>✓ Sustainable long-term solutions</li>
+                                    <li>✓ Accountability to our donors</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-lg p-8">
+                            <h3 class="text-2xl font-bold mb-6 text-center text-gray-800">Our Team</h3>
+                            <div class="grid md:grid-cols-3 gap-8">
+                                <div class="text-center">
+                                    <div class="w-24 h-24 bg-purple-500 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                                        JS
+                                    </div>
+                                    <h4 class="font-bold text-lg">Jane Smith</h4>
+                                    <p class="text-gray-600">Executive Director</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="w-24 h-24 bg-green-500 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                                        MD
+                                    </div>
+                                    <h4 class="font-bold text-lg">Michael Davis</h4>
+                                    <p class="text-gray-600">Program Manager</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="w-24 h-24 bg-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                                        SJ
+                                    </div>
+                                    <h4 class="font-bold text-lg">Sarah Johnson</h4>
+                                    <p class="text-gray-600">Community Outreach</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- NGO PAGE -->
+        <div id="ngo" class="page">
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Our NGO Network</h2>
+                    
+                    <div class="max-w-6xl mx-auto">
+                        <!-- Introduction -->
+                        <div class="text-center mb-16">
+                            <div class="text-6xl mb-6">🤝</div>
+                            <p class="text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
+                                We work with a network of trusted NGO partners worldwide to maximize our impact. 
+                                Together, we're creating sustainable change in communities that need it most.
+                            </p>
+                        </div>
+
+                        <!-- Partner NGOs -->
+                        <div class="mb-16">
+                            <h3 class="text-3xl font-bold text-center mb-12 text-gray-800">Our Partner NGOs</h3>
+                            <div class="grid md:grid-cols-3 gap-8">
+                                <div class="bg-white rounded-lg shadow-lg p-6 card-hover border-l-4 border-blue-500">
+                                    <div class="text-4xl mb-4">💧</div>
+                                    <h4 class="text-xl font-bold mb-3 text-blue-600">Water for Life Foundation</h4>
+                                    <p class="text-gray-600 mb-4">Specializing in clean water solutions across Sub-Saharan Africa. Over 15 years of experience in well construction and water purification systems.</p>
+                                    <div class="text-sm text-gray-500">
+                                        <p><strong>Location:</strong> Kenya, Tanzania, Uganda</p>
+                                        <p><strong>Founded:</strong> 2008</p>
+                                        <p><strong>Impact:</strong> 50,000+ people served</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white rounded-lg shadow-lg p-6 card-hover border-l-4 border-green-500">
+                                    <div class="text-4xl mb-4">📚</div>
+                                    <h4 class="text-xl font-bold mb-3 text-green-600">Global Education Initiative</h4>
+                                    <p class="text-gray-600 mb-4">Focused on providing quality education and literacy programs in underserved communities across Asia and Latin America.</p>
+                                    <div class="text-sm text-gray-500">
+                                        <p><strong>Location:</strong> India, Guatemala, Peru</p>
+                                        <p><strong>Founded:</strong> 2012</p>
+                                        <p><strong>Impact:</strong> 25,000+ students educated</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white rounded-lg shadow-lg p-6 card-hover border-l-4 border-red-500">
+                                    <div class="text-4xl mb-4">🏥</div>
+                                    <h4 class="text-xl font-bold mb-3 text-red-600">Healthcare Without Borders</h4>
+                                    <p class="text-gray-600 mb-4">Mobile healthcare services and medical training programs in remote areas. Specializes in maternal and child health.</p>
+                                    <div class="text-sm text-gray-500">
+                                        <p><strong>Location:</strong> Bangladesh, Nepal, Cambodia</p>
+                                        <p><strong>Founded:</strong> 2010</p>
+                                        <p><strong>Impact:</strong> 100,000+ patients treated</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white rounded-lg shadow-lg p-6 card-hover border-l-4 border-yellow-500">
+                                    <div class="text-4xl mb-4">🌾</div>
+                                    <h4 class="text-xl font-bold mb-3 text-yellow-600">Sustainable Agriculture Network</h4>
+                                    <p class="text-gray-600 mb-4">Training farmers in sustainable agriculture practices and providing seeds and tools to improve food security.</p>
+                                    <div class="text-sm text-gray-500">
+                                        <p><strong>Location:</strong> Ethiopia, Mali, Honduras</p>
+                                        <p><strong>Founded:</strong> 2009</p>
+                                        <p><strong>Impact:</strong> 15,000+ farmers trained</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white rounded-lg shadow-lg p-6 card-hover border-l-4 border-purple-500">
+                                    <div class="text-4xl mb-4">👩‍💼</div>
+                                    <h4 class="text-xl font-bold mb-3 text-purple-600">Women's Empowerment Alliance</h4>
+                                    <p class="text-gray-600 mb-4">Microfinance and skills training programs to empower women entrepreneurs in developing communities.</p>
+                                    <div class="text-sm text-gray-500">
+                                        <p><strong>Location:</strong> Pakistan, Nigeria, Bolivia</p>
+                                        <p><strong>Founded:</strong> 2011</p>
+                                        <p><strong>Impact:</strong> 8,000+ women empowered</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white rounded-lg shadow-lg p-6 card-hover border-l-4 border-indigo-500">
+                                    <div class="text-4xl mb-4">🏠</div>
+                                    <h4 class="text-xl font-bold mb-3 text-indigo-600">Emergency Relief Coalition</h4>
+                                    <p class="text-gray-600 mb-4">Rapid response team for natural disasters and humanitarian crises. Provides shelter, food, and emergency medical care.</p>
+                                    <div class="text-sm text-gray-500">
+                                        <p><strong>Location:</strong> Global Response</p>
+                                        <p><strong>Founded:</strong> 2007</p>
+                                        <p><strong>Impact:</strong> 200,000+ people assisted</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Partnership Process -->
+                        <div class="bg-gray-50 rounded-lg p-8 mb-16">
+                            <h3 class="text-2xl font-bold text-center mb-8 text-gray-800">How We Select Our Partners</h3>
+                            <div class="grid md:grid-cols-4 gap-6">
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                                        1
+                                    </div>
+                                    <h4 class="font-bold mb-2">Due Diligence</h4>
+                                    <p class="text-sm text-gray-600">Thorough background checks and financial audits</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-green-500 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                                        2
+                                    </div>
+                                    <h4 class="font-bold mb-2">Impact Assessment</h4>
+                                    <p class="text-sm text-gray-600">Evaluation of past projects and community impact</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-yellow-500 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                                        3
+                                    </div>
+                                    <h4 class="font-bold mb-2">Alignment Check</h4>
+                                    <p class="text-sm text-gray-600">Ensuring shared values and mission alignment</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-purple-500 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-2xl font-bold">
+                                        4
+                                    </div>
+                                    <h4 class="font-bold mb-2">Partnership</h4>
+                                    <p class="text-sm text-gray-600">Formal agreement and ongoing collaboration</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- NGO Registration Form -->
+                        <div class="bg-gradient-to-r from-purple-500 to-blue-600 text-white rounded-lg p-8">
+                            <div class="max-w-4xl mx-auto">
+                                <h3 class="text-3xl font-bold text-center mb-6">Partner With Us</h3>
+                                <p class="text-center mb-8 text-lg">Are you an NGO looking to expand your impact? Join our network of trusted partners.</p>
+                                
+                                <form onsubmit="submitNGOApplication(event)" class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="ngoName" class="block text-sm font-medium mb-2">NGO Name</label>
+                                        <input type="text" id="ngoName" required class="w-full p-3 rounded-lg text-gray-800 focus:ring-2 focus:ring-yellow-300 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label for="ngoCountry" class="block text-sm font-medium mb-2">Country of Operation</label>
+                                        <input type="text" id="ngoCountry" required class="w-full p-3 rounded-lg text-gray-800 focus:ring-2 focus:ring-yellow-300 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label for="ngoFocus" class="block text-sm font-medium mb-2">Primary Focus Area</label>
+                                        <select id="ngoFocus" required class="w-full p-3 rounded-lg text-gray-800 focus:ring-2 focus:ring-yellow-300 focus:outline-none">
+                                            <option value="">Select Focus Area</option>
+                                            <option value="water">Clean Water & Sanitation</option>
+                                            <option value="education">Education</option>
+                                            <option value="healthcare">Healthcare</option>
+                                            <option value="agriculture">Agriculture & Food Security</option>
+                                            <option value="women">Women's Empowerment</option>
+                                            <option value="emergency">Emergency Relief</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="ngoYears" class="block text-sm font-medium mb-2">Years of Operation</label>
+                                        <input type="number" id="ngoYears" min="1" required class="w-full p-3 rounded-lg text-gray-800 focus:ring-2 focus:ring-yellow-300 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label for="ngoContact" class="block text-sm font-medium mb-2">Contact Person</label>
+                                        <input type="text" id="ngoContact" required class="w-full p-3 rounded-lg text-gray-800 focus:ring-2 focus:ring-yellow-300 focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label for="ngoEmail" class="block text-sm font-medium mb-2">Email Address</label>
+                                        <input type="email" id="ngoEmail" required class="w-full p-3 rounded-lg text-gray-800 focus:ring-2 focus:ring-yellow-300 focus:outline-none">
+                                    </div>
+                                    <div class="md:col-span-2">
+                                        <label for="ngoDescription" class="block text-sm font-medium mb-2">Brief Description of Your Work</label>
+                                        <textarea id="ngoDescription" rows="4" required class="w-full p-3 rounded-lg text-gray-800 focus:ring-2 focus:ring-yellow-300 focus:outline-none"></textarea>
+                                    </div>
+                                    <div class="md:col-span-2 text-center">
+                                        <button type="submit" class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors">
+                                            Submit Application
+                                        </button>
+                                    </div>
+                                </form>
+                                
+                                <p class="text-xs text-center mt-4 opacity-75">
+                                    This is a demo application form. No actual partnership will be established.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- HOW WE HELP PAGE -->
+        <div id="help" class="page">
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">How We Help</h2>
+                    
+                    <div class="max-w-6xl mx-auto">
+                        <div class="grid md:grid-cols-2 gap-12 mb-16">
+                            <div>
+                                <h3 class="text-2xl font-bold mb-6 text-purple-600">Our Approach</h3>
+                                <div class="space-y-6">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="text-2xl">🎯</div>
+                                        <div>
+                                            <h4 class="font-bold mb-2">Community Assessment</h4>
+                                            <p class="text-gray-600">We work directly with local communities to identify their most pressing needs and priorities.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start space-x-4">
+                                        <div class="text-2xl">🤝</div>
+                                        <div>
+                                            <h4 class="font-bold mb-2">Partnership Building</h4>
+                                            <p class="text-gray-600">We collaborate with local organizations and leaders to ensure sustainable impact.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start space-x-4">
+                                        <div class="text-2xl">📊</div>
+                                        <div>
+                                            <h4 class="font-bold mb-2">Impact Measurement</h4>
+                                            <p class="text-gray-600">We track and report on the outcomes of every project to ensure effectiveness.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-6 text-purple-600">Our Programs</h3>
+                                <div class="space-y-4">
+                                    <div class="bg-blue-50 p-4 rounded-lg">
+                                        <h4 class="font-bold text-blue-800 mb-2">💧 Water & Sanitation</h4>
+                                        <p class="text-blue-700 text-sm">Building wells, water treatment facilities, and sanitation systems in rural communities.</p>
+                                    </div>
+                                    <div class="bg-green-50 p-4 rounded-lg">
+                                        <h4 class="font-bold text-green-800 mb-2">📚 Education Support</h4>
+                                        <p class="text-green-700 text-sm">Providing school supplies, teacher training, and educational infrastructure.</p>
+                                    </div>
+                                    <div class="bg-red-50 p-4 rounded-lg">
+                                        <h4 class="font-bold text-red-800 mb-2">🏥 Healthcare Services</h4>
+                                        <p class="text-red-700 text-sm">Mobile clinics, medical supplies, and health education programs.</p>
+                                    </div>
+                                    <div class="bg-yellow-50 p-4 rounded-lg">
+                                        <h4 class="font-bold text-yellow-800 mb-2">🌾 Food Security</h4>
+                                        <p class="text-yellow-700 text-sm">Agricultural training, seed distribution, and nutrition programs.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-purple-500 to-blue-600 text-white rounded-lg p-8 text-center">
+                            <h3 class="text-2xl font-bold mb-4">Ready to Make a Difference?</h3>
+                            <p class="mb-6">Join thousands of donors who are creating positive change around the world.</p>
+                            <button onclick="showPage('donate')" class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                                Start Donating Today
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- DONATE PAGE -->
+        <div id="donate" class="page">
+            <section class="py-20 bg-gray-50">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Make a Donation</h2>
+                    
+                    <div class="max-w-4xl mx-auto">
+                        <div class="grid md:grid-cols-2 gap-12">
+                            <!-- Donation Form -->
+                            <div class="bg-white rounded-lg shadow-lg p-8">
+                                <h3 class="text-2xl font-bold mb-6 text-gray-800">Choose Your Impact</h3>
+                                
+                                <form onsubmit="processDonation(event)">
+                                    <div class="mb-6">
+                                        <label for="donationCause" class="block text-sm font-medium text-gray-700 mb-3">Select a Cause</label>
+                                        <div class="space-y-3">
+                                            <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                                                <input type="radio" name="cause" value="water" class="mr-3">
+                                                <div>
+                                                    <div class="font-medium">Clean Water Initiative</div>
+                                                    <div class="text-sm text-gray-600">$50 provides clean water for one family for a month</div>
+                                                </div>
+                                            </label>
+                                            <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                                                <input type="radio" name="cause" value="education" class="mr-3">
+                                                <div>
+                                                    <div class="font-medium">Education for All</div>
+                                                    <div class="text-sm text-gray-600">$25 provides school supplies for one child</div>
+                                                </div>
+                                            </label>
+                                            <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                                                <input type="radio" name="cause" value="healthcare" class="mr-3">
+                                                <div>
+                                                    <div class="font-medium">Healthcare Access</div>
+                                                    <div class="text-sm text-gray-600">$75 provides medical care for one person</div>
+                                                </div>
+                                            </label>
+                                            <label class="flex items-center p-3 border rounded-lg hover:bg-gray-50 cursor-pointer">
+                                                <input type="radio" name="cause" value="general" class="mr-3" checked>
+                                                <div>
+                                                    <div class="font-medium">Where Most Needed</div>
+                                                    <div class="text-sm text-gray-600">Let us direct your donation where it's needed most</div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-6">
+                                        <label for="donationAmount" class="block text-sm font-medium text-gray-700 mb-3">Donation Amount</label>
+                                        <div class="grid grid-cols-4 gap-2 mb-4">
+                                            <button type="button" onclick="setDonationAmount(25)" class="p-3 border border-gray-300 rounded hover:bg-purple-50 hover:border-purple-300 transition-colors">$25</button>
+                                            <button type="button" onclick="setDonationAmount(50)" class="p-3 border border-gray-300 rounded hover:bg-purple-50 hover:border-purple-300 transition-colors">$50</button>
+                                            <button type="button" onclick="setDonationAmount(100)" class="p-3 border border-gray-300 rounded hover:bg-purple-50 hover:border-purple-300 transition-colors">$100</button>
+                                            <button type="button" onclick="setDonationAmount(250)" class="p-3 border border-gray-300 rounded hover:bg-purple-50 hover:border-purple-300 transition-colors">$250</button>
+                                        </div>
+                                        <input type="number" id="donationAmount" min="1" placeholder="Enter custom amount" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    </div>
+                                    
+                                    <div class="mb-6">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" id="monthlyDonation" class="mr-2">
+                                            <span class="text-sm">Make this a monthly recurring donation</span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="mb-6">
+                                        <label for="donorFullName" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                        <input type="text" id="donorFullName" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    </div>
+                                    
+                                    <div class="mb-6">
+                                        <label for="donorEmail" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                        <input type="email" id="donorEmail" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    </div>
+                                    
+                                    <button type="submit" class="w-full bg-purple-600 text-white py-4 rounded-lg hover:bg-purple-700 transition-colors font-semibold text-lg">
+                                        Complete Donation
+                                    </button>
+                                </form>
+                                
+                                <p class="text-xs text-gray-500 mt-4 text-center">
+                                    This is a demo donation form. No actual payment will be processed.
+                                </p>
+                            </div>
+
+                            <!-- Impact Information -->
+                            <div class="space-y-6">
+                                <div class="bg-white rounded-lg shadow-lg p-6">
+                                    <h4 class="text-xl font-bold mb-4 text-gray-800">Your Impact</h4>
+                                    <div class="space-y-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="text-2xl">💧</div>
+                                            <div>
+                                                <div class="font-medium">$25</div>
+                                                <div class="text-sm text-gray-600">Provides clean water for 1 week</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center space-x-3">
+                                            <div class="text-2xl">📚</div>
+                                            <div>
+                                                <div class="font-medium">$50</div>
+                                                <div class="text-sm text-gray-600">Supplies textbooks for 1 student</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center space-x-3">
+                                            <div class="text-2xl">🏥</div>
+                                            <div>
+                                                <div class="font-medium">$100</div>
+                                                <div class="text-sm text-gray-600">Provides medical care for 1 family</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+                                    <h4 class="text-lg font-bold text-green-800 mb-2">100% of Your Donation Goes to Programs</h4>
+                                    <p class="text-green-700 text-sm">Administrative costs are covered by separate funding, ensuring every dollar you donate directly helps those in need.</p>
+                                </div>
+
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                                    <h4 class="text-lg font-bold text-blue-800 mb-2">Tax Deductible</h4>
+                                    <p class="text-blue-700 text-sm">All donations are tax-deductible. You'll receive a receipt via email for your records.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- NEWS & STORIES PAGE -->
+        <div id="news" class="page">
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">News & Stories</h2>
+                    
+                    <div class="max-w-6xl mx-auto">
+                        <!-- Featured Story -->
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg p-8 mb-12">
+                            <div class="max-w-3xl">
+                                <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm font-medium">Featured Story</span>
+                                <h3 class="text-3xl font-bold mt-4 mb-4">Clean Water Reaches Remote Village in Kenya</h3>
+                                <p class="text-lg mb-6">Thanks to our donors, the village of Kibera now has access to clean, safe drinking water for the first time in decades. Over 500 families are benefiting from the new well system.</p>
+                                <button class="bg-white text-purple-600 px-6 py-2 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                                    Read Full Story
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- News Grid -->
+                        <div class="grid md:grid-cols-3 gap-8 mb-12">
+                            <article class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                                <div class="h-48 bg-gradient-to-r from-green-400 to-blue-500 flex items-center justify-center">
+                                    <div class="text-4xl">🎓</div>
+                                </div>
+                                <div class="p-6">
+                                    <span class="text-xs text-gray-500 uppercase tracking-wide">Education • March 15, 2024</span>
+                                    <h4 class="text-lg font-bold mt-2 mb-3">New School Opens in Rural Guatemala</h4>
+                                    <p class="text-gray-600 text-sm mb-4">200 children now have access to quality education thanks to community support and donor contributions.</p>
+                                    <a href="#" class="text-purple-600 font-medium text-sm hover:text-purple-800">Read More →</a>
+                                </div>
+                            </article>
+
+                            <article class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                                <div class="h-48 bg-gradient-to-r from-pink-400 to-red-500 flex items-center justify-center">
+                                    <div class="text-4xl">🏥</div>
+                                </div>
+                                <div class="p-6">
+                                    <span class="text-xs text-gray-500 uppercase tracking-wide">Healthcare • March 10, 2024</span>
+                                    <h4 class="text-lg font-bold mt-2 mb-3">Mobile Clinic Serves 1,000 Patients</h4>
+                                    <p class="text-gray-600 text-sm mb-4">Our mobile healthcare unit has provided essential medical services to remote communities across Bangladesh.</p>
+                                    <a href="#" class="text-purple-600 font-medium text-sm hover:text-purple-800">Read More →</a>
+                                </div>
+                            </article>
+
+                            <article class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                                <div class="h-48 bg-gradient-to-r from-yellow-400 to-orange-500 flex items-center justify-center">
+                                    <div class="text-4xl">🌾</div>
+                                </div>
+                                <div class="p-6">
+                                    <span class="text-xs text-gray-500 uppercase tracking-wide">Food Security • March 5, 2024</span>
+                                    <h4 class="text-lg font-bold mt-2 mb-3">Harvest Success in Ethiopia</h4>
+                                    <p class="text-gray-600 text-sm mb-4">Farmers report 40% increase in crop yields after receiving seeds and agricultural training through our program.</p>
+                                    <a href="#" class="text-purple-600 font-medium text-sm hover:text-purple-800">Read More →</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Success Stories -->
+                        <div class="bg-gray-50 rounded-lg p-8">
+                            <h3 class="text-2xl font-bold text-center mb-8 text-gray-800">Success Stories</h3>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="bg-white rounded-lg p-6">
+                                    <div class="flex items-center mb-4">
+                                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                            M
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold">Maria Santos</h4>
+                                            <p class="text-sm text-gray-600">Teacher, Philippines</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-700 italic">"Thanks to the education program, I was able to complete my teaching certification. Now I'm helping 30 children in my village learn to read and write."</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-6">
+                                    <div class="flex items-center mb-4">
+                                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                            A
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold">Ahmed Hassan</h4>
+                                            <p class="text-sm text-gray-600">Farmer, Sudan</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-700 italic">"The new irrigation system has transformed our community. We can now grow crops year-round and feed our families properly."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="contact" class="page">
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Contact Us</h2>
+                    
+                    <div class="max-w-6xl mx-auto">
+                        <div class="grid md:grid-cols-2 gap-12">
+                            <!-- Contact Form -->
+                            <div class="bg-gray-50 rounded-lg p-8">
+                                <h3 class="text-2xl font-bold mb-6 text-gray-800">Get in Touch</h3>
+                                
+                                <form onsubmit="submitContactForm(event)">
+                                    <div class="mb-6">
+                                        <label for="contactName" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                        <input type="text" id="contactName" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    </div>
+                                    
+                                    <div class="mb-6">
+                                        <label for="contactEmail" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                        <input type="email" id="contactEmail" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    </div>
+                                    
+                                    <div class="mb-6">
+                                        <label for="contactSubject" class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                                        <select id="contactSubject" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                            <option value="">Select a subject</option>
+                                            <option value="general">General Inquiry</option>
+                                            <option value="donation">Donation Question</option>
+                                            <option value="volunteer">Volunteer Opportunities</option>
+                                            <option value="partnership">Partnership</option>
+                                            <option value="media">Media Inquiry</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-6">
+                                        <label for="contactMessage" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                                        <textarea id="contactMessage" rows="5" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"></textarea>
+                                    </div>
+                                    
+                                    <button type="submit" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors font-semibold">
+                                        Send Message
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Contact Information -->
+                            <div class="space-y-8">
+                                <div>
+                                    <h3 class="text-2xl font-bold mb-6 text-gray-800">Contact Information</h3>
+                                    <div class="space-y-4">
+                                        <div class="flex items-start space-x-4">
+                                            <div class="text-2xl">📍</div>
+                                            <div>
+                                                <h4 class="font-bold">Address</h4>
+                                                <p class="text-gray-600">123 Hope Street<br>Charity City, CC 12345<br>United States</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start space-x-4">
+                                            <div class="text-2xl">📞</div>
+                                            <div>
+                                                <h4 class="font-bold">Phone</h4>
+                                                <p class="text-gray-600">+1 (555) 123-4567</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start space-x-4">
+                                            <div class="text-2xl">📧</div>
+                                            <div>
+                                                <h4 class="font-bold">Email</h4>
+                                                <p class="text-gray-600">info@donation.org</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start space-x-4">
+                                            <div class="text-2xl">🕒</div>
+                                            <div>
+                                                <h4 class="font-bold">Office Hours</h4>
+                                                <p class="text-gray-600">Monday - Friday: 9:00 AM - 5:00 PM<br>Saturday: 10:00 AM - 2:00 PM<br>Sunday: Closed</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                                    <h4 class="text-lg font-bold text-blue-800 mb-2">Emergency Contact</h4>
+                                    <p class="text-blue-700 text-sm mb-2">For urgent matters or emergencies:</p>
+                                    <p class="text-blue-800 font-medium">+1 (555) 999-0000</p>
+                                </div>
+
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+                                    <h4 class="text-lg font-bold text-green-800 mb-2">Follow Us</h4>
+                                    <p class="text-green-700 text-sm mb-4">Stay updated with our latest news and impact stories:</p>
+                                    <div class="flex space-x-4">
+                                        <a href="#" class="text-green-600 hover:text-green-800">📘 Facebook</a>
+                                        <a href="#" class="text-green-600 hover:text-green-800">🐦 Twitter</a>
+                                        <a href="#" class="text-green-600 hover:text-green-800">📷 Instagram</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- LOGIN & SIGN UP PAGE -->
+        <div id="login" class="page">
+            <section class="py-20 bg-gray-50">
+                <div class="container mx-auto px-6">
+                    <div class="max-w-md mx-auto">
+                        <!-- Login/Signup Toggle -->
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                            <div class="flex">
+                                <button id="loginTab" onclick="showLoginForm()" class="flex-1 py-4 px-6 bg-purple-600 text-white font-semibold">
+                                    Login
+                                </button>
+                                <button id="signupTab" onclick="showSignupForm()" class="flex-1 py-4 px-6 bg-gray-200 text-gray-700 font-semibold">
+                                    Sign Up
+                                </button>
+                            </div>
+
+                            <!-- Login Form -->
+                            <div id="loginForm" class="p-8">
+                                <h3 class="text-2xl font-bold mb-6 text-gray-800 text-center">Welcome Back</h3>
+                                
+                                <form onsubmit="processLogin(event)">
+                                    <div class="mb-6">
+                                        <label for="loginEmail" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                        <input type="email" id="loginEmail" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    </div>
+                                    
+                                    <div class="mb-6">
+                                        <label for="loginPassword" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                                        <input type="password" id="loginPassword" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    </div>
+                                    
+                                    <div class="flex items-center justify-between mb-6">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" class="mr-2">
+                                            <span class="text-sm text-gray-600">Remember me</span>
+                                        </label>
+                                        <a href="#" class="text-sm text-purple-600 hover:text-purple-800">Forgot password?</a>
+                                    </div>
+                                    
+                                    <button type="submit" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors font-semibold">
+                                        Sign In
+                                    </button>
+                                </form>
+                                
+                                <p class="text-xs text-gray-500 mt-4 text-center">
+                                    This is a demo login form. No actual authentication will occur.
+                                </p>
+                            </div>
+
+                            <!-- Signup Form -->
+                            <div id="signupForm" class="p-8 hidden">
+                                <h3 class="text-2xl font-bold mb-6 text-gray-800 text-center">Create Account</h3>
+                                
+                                <form onsubmit="processSignup(event)">
+                                    <div class="mb-4">
+                                        <label for="signupFirstName" class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                        <input type="text" id="signupFirstName" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="signupLastName" class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                        <input type="text" id="signupLastName" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="signupEmail" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                        <input type="email" id="signupEmail" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="signupPassword" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                                        <input type="password" id="signupPassword" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    </div>
+                                    
+                                    <div class="mb-6">
+                                        <label for="signupConfirmPassword" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                                        <input type="password" id="signupConfirmPassword" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                    </div>
+                                    
+                                    <div class="mb-6">
+                                        <label class="flex items-start">
+                                            <input type="checkbox" required class="mr-2 mt-1">
+                                            <span class="text-sm text-gray-600">I agree to the <a href="#" class="text-purple-600 hover:text-purple-800">Terms of Service</a> and <a href="#" class="text-purple-600 hover:text-purple-800">Privacy Policy</a></span>
+                                        </label>
+                                    </div>
+                                    
+                                    <button type="submit" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors font-semibold">
+                                        Create Account
+                                    </button>
+                                </form>
+                                
+                                <p class="text-xs text-gray-500 mt-4 text-center">
+                                    This is a demo signup form. No actual account will be created.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="text-2xl"></div>
+                        <h4 class="text-xl font-bold">Donation</h4>
+                    </div>
+                    <p class="text-gray-400 mb-4">Making a difference, one donation at a time. Join us in creating positive change around the world.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">📘</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">🐦</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">📷</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">💼</a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-4">Quick Links</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" onclick="showPage('home')" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#" onclick="showPage('about')" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" onclick="showPage('help')" class="hover:text-white transition-colors">How We Help</a></li>
+                        <li><a href="#" onclick="showPage('ngo')" class="hover:text-white transition-colors">NGO</a></li>
+                        <li><a href="#" onclick="showPage('donate')" class="hover:text-white transition-colors">Donate</a></li>
+                        <li><a href="#" onclick="showPage('news')" class="hover:text-white transition-colors">News & Stories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-4">Programs</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Clean Water</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Education</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Healthcare</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Food Security</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Emergency Relief</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-4">Contact Info</h5>
+                    <div class="text-gray-400 space-y-2">
+                        <p>📧 info@donation.org</p>
+                        <p>📞 (555) 123-4567</p>
+                        <p>📍 123 Hope Street<br>Charity City, CC 12345</p>
+                    </div>
+                    <div class="mt-4">
+                        <h6 class="font-semibold mb-2">Newsletter</h6>
+                        <form onsubmit="subscribeNewsletter(event)" class="flex">
+                            <input type="email" placeholder="Your email" class="flex-1 px-3 py-2 text-gray-800 rounded-l-lg focus:outline-none">
+                            <button type="submit" class="bg-purple-600 px-4 py-2 rounded-r-lg hover:bg-purple-700 transition-colors">
+                                Subscribe
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Donation. All rights reserved. | <a href="#" class="hover:text-white">Privacy Policy</a> | <a href="#" class="hover:text-white">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Find and activate current nav link
+            const currentLinks = document.querySelectorAll(`[onclick="showPage('${pageId}')"]`);
+            currentLinks.forEach(link => {
+                if (link.classList.contains('nav-link')) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Close mobile menu
+            document.getElementById('mobileMenu').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Donation Functions
+        function setDonationAmount(amount) {
+            document.getElementById('donationAmount').value = amount;
+        }
+
+        function processDonation(event) {
+            event.preventDefault();
+            
+            const cause = document.querySelector('input[name="cause"]:checked')?.value || 'general';
+            const amount = document.getElementById('donationAmount').value;
+            const isMonthly = document.getElementById('monthlyDonation').checked;
+            const name = document.getElementById('donorFullName').value;
+            const email = document.getElementById('donorEmail').value;
+            
+            if (!amount || amount <= 0) {
+                showMessage('Please enter a valid donation amount.', 'error');
+                return;
+            }
+            
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            submitBtn.textContent = 'Processing...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                const monthlyText = isMonthly ? ' monthly' : '';
+                showMessage(`Thank you ${name}! Your$${monthlyText} $${amount} donation has been received and will make a real difference.`, 'success');
+                
+                // Reset form
+                event.target.reset();
+                document.querySelector('input[name="cause"][value="general"]').checked = true;
+                submitBtn.textContent = 'Complete Donation';
+                submitBtn.disabled = false;
+            }, 2000);
+        }
+
+        // Contact Form
+        function submitContactForm(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                showMessage(`Thank you ${name}! Your message has been sent. We'll get back to you within 24 hours.`, 'success');
+                event.target.reset();
+                submitBtn.textContent = 'Send Message';
+                submitBtn.disabled = false;
+            }, 1500);
+        }
+
+        // Login/Signup Functions
+        function showLoginForm() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('loginTab').classList.add('bg-purple-600', 'text-white');
+            document.getElementById('loginTab').classList.remove('bg-gray-200', 'text-gray-700');
+            document.getElementById('signupTab').classList.add('bg-gray-200', 'text-gray-700');
+            document.getElementById('signupTab').classList.remove('bg-purple-600', 'text-white');
+        }
+
+        function showSignupForm() {
+            document.getElementById('signupForm').classList.remove('hidden');
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('signupTab').classList.add('bg-purple-600', 'text-white');
+            document.getElementById('signupTab').classList.remove('bg-gray-200', 'text-gray-700');
+            document.getElementById('loginTab').classList.add('bg-gray-200', 'text-gray-700');
+            document.getElementById('loginTab').classList.remove('bg-purple-600', 'text-white');
+        }
+
+        function processLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            
+            submitBtn.textContent = 'Signing In...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                showMessage(`Welcome back! You have been successfully logged in.`, 'success');
+                event.target.reset();
+                submitBtn.textContent = 'Sign In';
+                submitBtn.disabled = false;
+            }, 1500);
+        }
+
+        function processSignup(event) {
+            event.preventDefault();
+            
+            const firstName = document.getElementById('signupFirstName').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showMessage('Passwords do not match. Please try again.', 'error');
+                return;
+            }
+            
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            submitBtn.textContent = 'Creating Account...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                showMessage(`Welcome ${firstName}! Your account has been created successfully.`, 'success');
+                event.target.reset();
+                submitBtn.textContent = 'Create Account';
+                submitBtn.disabled = false;
+                showLoginForm();
+            }, 2000);
+        }
+
+        // Newsletter Subscription
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            
+            const email = event.target.querySelector('input[type="email"]').value;
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            
+            submitBtn.textContent = '...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                showMessage('Thank you for subscribing to our newsletter!', 'success');
+                event.target.reset();
+                submitBtn.textContent = 'Subscribe';
+                submitBtn.disabled = false;
+            }, 1000);
+        }
+
+        // NGO Application
+        function submitNGOApplication(event) {
+            event.preventDefault();
+            
+            const ngoName = document.getElementById('ngoName').value;
+            const country = document.getElementById('ngoCountry').value;
+            const focus = document.getElementById('ngoFocus').value;
+            const years = document.getElementById('ngoYears').value;
+            const contact = document.getElementById('ngoContact').value;
+            const email = document.getElementById('ngoEmail').value;
+            const description = document.getElementById('ngoDescription').value;
+            
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            submitBtn.textContent = 'Submitting Application...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                showMessage(`Thank you ${ngoName}! Your partnership application has been submitted. Our team will review it and contact you within 5-7 business days.`, 'success');
+                event.target.reset();
+                submitBtn.textContent = 'Submit Application';
+                submitBtn.disabled = false;
+            }, 2500);
+        }
+
+        // Message Display Function
+        function showMessage(message, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 max-w-sm ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+            }`;
+            messageDiv.textContent = message;
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 5000);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9919c72132084ed4',t:'MTc2MDk3NjU0OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
